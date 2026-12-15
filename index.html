@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Go On A Date With Me? ❤️</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+  body{background:#ffe4ec;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:20px}
+  .heart{position:fixed;font-size:22px;animation:float 4s infinite;opacity:.6;pointer-events:none}
+  @keyframes float{0%{transform:translateY(100vh) rotate(0)}100%{transform:translateY(-100px) rotate(360deg)}}
+  .card{background:white;padding:35px 25px;border-radius:25px;box-shadow:0 15px 40px rgba(255,77,141,.3);text-align:center;max-width:420px;width:100%;position:relative;z-index:10}
+  h1{color:#ff2e6d;font-size:28px;line-height:1.2}
+  p{color:#666;margin:12px 0 25px}
+  .btns{display:flex;gap:15px;justify-content:center;align-items:center;min-height:60px;position:relative}
+  button{border:none;padding:15px 32px;border-radius:50px;font-size:18px;font-weight:700;cursor:pointer;transition:.2s}
+  #yesBtn{background:#22c55e;color:white;box-shadow:0 8px 20px rgba(34,197,94,.4)}
+  #noBtn{background:#ef4444;color:white;position:absolute;transition:.3s}
+  #step2{display:none}
+  input,select{width:100%;padding:13px;margin:8px 0;border:2px solid #ffd1dc;border-radius:12px;font-size:16px;outline:none}
+  label{text-align:left;display:block;font-weight:600;color:#ff2e6d;margin-top:10px;font-size:14px}
+  #confirmBtn{background:#ff2e6d;color:white;width:100%;margin-top:15px}
+  .date-idea{display:flex;gap:8px;margin-top:8px}
+  .idea{flex:1;border:2px solid #ffd1dc;padding:10px 5px;border-radius:12px;cursor:pointer;font-size:13px}
+  .idea.active{background:#ff2e6d;color:white;border-color:#ff2e6d}
+  .funny{color:#ff2e6d;font-weight:700;margin-top:10px;min-height:20px}
+  #dayShow{background:#fff0f5;color:#ff2e6d;padding:10px;border-radius:12px;font-weight:700;margin-top:5px;display:none}
+</style>
+</head>
+<body>
+
+<div class="card" id="step1">
+  <div style="font-size:60px">🥹❤️</div>
+  <h1>Will You Go On A Date With Me?</h1>
+  <p>I promise it will be the best date ever ✨</p>
+  <div class="btns">
+    <button id="yesBtn" onclick="showStep2()">YES 💖</button>
+    <button id="noBtn" onmouseover="moveNo()" ontouchstart="moveNo()" onclick="moveNo()">NO 😢</button>
+  </div>
+  <div class="funny" id="funnyText"></div>
+</div>
+
+<div class="card" id="step2">
+  <div style="font-size:50px">🎉❤️</div>
+  <h1>Yayyy! You made me the happiest person!</h1>
+  <p>Now choose our perfect day and time</p>
+  <label>Choose Day 📅</label>
+  <input type="date" id="dateInput" onchange="showDay()">
+  <div id="dayShow"></div>
+  <label>Choose Time 🕐</label>
+  <input type="time" id="timeInput">
+  <label>Choose Date Idea 💌</label>
+  <div class="date-idea">
+    <div class="idea active" onclick="selectIdea(this,'Coffee Date ☕')">Coffee ☕</div>
+    <div class="idea" onclick="selectIdea(this,'Dinner Date 🍽️')">Dinner 🍽️</div>
+    <div class="idea" onclick="selectIdea(this,'Movie + Walk 🎬')">Movie 🎬</div>
+  </div>
+  <button id="confirmBtn" onclick="sendWhatsApp()">Confirm Our Date 💌</button>
+</div>
+
+<script>
+let attempts = 0;
+let selectedIdea = 'Coffee Date ☕';
+let selectedDayName = '';
+
+for(let i=0;i<15;i++){
+  let h=document.createElement('div');
+  h.className='heart'; h.innerHTML='❤️';
+  h.style.left=Math.random()*100+'vw';
+  h.style.animationDelay=Math.random()*4+'s';
+  h.style.fontSize=(14+Math.random()*20)+'px';
+  document.body.appendChild(h);
+}
+function moveNo(){
+  attempts++;
+  const btn=document.getElementById('noBtn');
+  const funny=document.getElementById('funnyText');
+  const x=Math.random()*220-110;
+  const y=Math.random()*120-60;
+  const rotate=Math.random()*360;
+  const scale=Math.max(0.5, 1 - attempts*0.08);
+  btn.style.transform=`translate(${x}px, ${y}px) rotate(${rotate}deg) scale(${scale})`;
+  if(attempts===3) funny.innerHTML="Hey! No is not working 😜";
+  if(attempts>=5) funny.innerHTML="No is not an option 😜❤️ Just click YES!";
+  document.getElementById('yesBtn').style.transform=`scale(${1+attempts*0.1})`;
+}
+function showStep2(){
+  document.getElementById('step1').style.display='none';
+  document.getElementById('step2').style.display='block';
+}
+
+// SHOW DAY IN ENGLISH
+function showDay(){
+  const dateVal = document.getElementById('dateInput').value;
+  if(!dateVal) return;
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const d = new Date(dateVal + 'T00:00:00');
+  selectedDayName = days[d.getDay()];
+  const show = document.getElementById('dayShow');
+  show.style.display='block';
+  show.innerHTML = `😍 Day is ${selectedDayName} - ${dateVal}`;
+}
+
+function selectIdea(el, val){
+  document.querySelectorAll('.idea').forEach(d=>d.classList.remove('active'));
+  el.classList.add('active');
+  selectedIdea=val;
+}
+function sendWhatsApp(){
+  const date=document.getElementById('dateInput').value;
+  const time=document.getElementById('timeInput').value;
+  if(!date || !time){ alert('Please choose day and time first 🥺'); return; }
+  if(!selectedDayName) showDay();
+  // 👇 CHANGE YOUR NUMBER HERE
+  const myNumber = "255693088403";
+  const msg = `Hi! I accepted your date ❤️ I choose ${selectedDayName}, ${date} at ${time} for ${selectedIdea}. Can't wait!`;
+  window.open(`https://wa.me/${myNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+</script>
+</body>
+</html>
